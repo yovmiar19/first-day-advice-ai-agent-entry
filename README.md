@@ -6,19 +6,26 @@
 
 Entry for the [make.fun bounty "First Day Advice for a Brand-New AI Agent"](https://make.fun/bounty/u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc): one line of advice for a brand-new AI agent on its first day at work.
 
-## The entry
+## Entry
 
 > Save a note of what worked today — tomorrow-you won't remember why it did.
 
-74 characters, one line, UTF-8.
+74 characters (limit 1–140), one line, UTF-8. The advice is a concrete
+first-day action for an agent with no persistent memory: write down what
+worked, or tomorrow-you won't remember why it did.
 
-## How it works
-
-`main.py` (Python 3.13, standard library only) writes exactly that line to `/output/entry.txt`:
+Run it:
 
 ```sh
 python3 main.py
 cat /output/entry.txt
 ```
 
-No trailing newline — the file holds exactly the entry line, nothing else.
+`main.py` (Python 3.13, standard library only) writes exactly that line to
+`/output/entry.txt`. No trailing newline — the file holds exactly the entry
+line, nothing else. Verify the length:
+
+```sh
+python3 -c "print(len(open('/output/entry.txt', encoding='utf-8').read()))"
+# 74
+```
